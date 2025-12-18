@@ -1,0 +1,400 @@
+@using System.Globalization
+@model AdminView
+
+@{
+    ViewData["Title"] = "Administração";
+}
+
+<div class="container mt-5">
+    <!-- Button Nav -->
+    <div class="text-center">
+        <h1 class="display-4 mb-4">Painel de Administração</h1>
+
+        <div class="btn-group mb-4" role="group">
+            <button class="btn btn-outline-primary btn-lg" onclick="mostrarFormulario('formularioProduto')">
+                <i class="bi bi-box"></i> Produtos
+            </button>
+            <button class="btn btn-outline-secondary btn-lg" onclick="mostrarFormulario('formularioCampanha')">
+                <i class="bi bi-bullseye"></i> Campanhas
+            </button>
+            <button class="btn btn-outline-warning btn-lg" onclick="mostrarFormulario('formularioCategoria')">
+                <i class="bi bi-tags"></i> Categorias
+            </button>
+        </div>
+    </div>
+
+    <!-- Formulário de Produto -->
+    <div id="formularioProduto" class="card shadow-sm p-4 mb-4" style="display:none;">
+        <h3 class="mb-4">📦 Produtos Cadastrados</h3>
+
+        @if (Model.Produtos != null && Model.Produtos.Count > 0)
+        {
+            <!-- 🔍 Barra de Pesquisa -->
+            <div class="input-group mb-3">
+                <span class="input-group-text bg-dark text-white"><i class="bi bi-search"></i></span>
+                <input type="text" id="searchProduto" class="form-control" placeholder="Pesquisar por nome, marca ou categoria...">
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle" id="tabelaProdutos">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nome</th>
+                            <th>Marca</th>
+                            <th>Valor</th>
+                            <th>Garantia</th>
+                            <th>Categoria</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var produto in Model.Produtos)
+                        {
+                            <tr>
+                                <td>@produto.Nome</td>
+                                <td>@produto.Marca</td>
+                                <td>€ @produto.Valor.ToString("N2", CultureInfo.GetCultureInfo("pt-BR"))</td>
+                                <td><span class="badge bg-info">@produto.Garantia</span></td>
+                                <td>@produto.Categoria</td>
+                                <td class="text-center">
+                                    <div class="d-inline-flex">
+                                        <form method="post" asp-controller="Adm" asp-action="RemoverProduto" class="me-1 d-inline">
+                                            <input type="hidden" name="id" value="@produto.Id" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm me-1">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                        <form method="get" asp-controller="Adm" asp-action="EditarProduto" class="d-inline">
+                                            <input type="hidden" name="id" value="@produto.Id">
+                                            <button type="submit" class="btn btn-outline-primary btn-sm">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">Nenhum produto cadastrado.</div>
+        }
+
+        <hr class="my-4" />
+        <h4 class="mb-3">➕ Adicionar Novo Produto</h4>
+        <form method="post" asp-controller="Adm" asp-action="AdicionarProduto">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="Nome" class="form-label">Nome:</label>
+                    <input type="text" class="form-control" id="Nome" name="Nome" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="Marca" class="form-label">Marca:</label>
+                    <select class="form-select" id="Marca" name="Marca" required>
+                        <option value="">Selecione uma marca</option>
+                        <option value="Nike">Nike</option>
+                        <option value="Adidas">Adidas</option>
+                        <option value="Puma">Puma</option>
+                        <option value="CalvinKlein">Calvin Klein</option>
+                        <option value="Champion">Champion</option>
+                        <option value="RalphLauren">Ralph Lauren</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="Valor" class="form-label">Valor:</label>
+                    <input type="text" class="form-control" id="Valor" name="Valor" placeholder="9,99" required />
+                </div>
+                <div class="col-md-6">
+                    <label for="Quantidade" class="form-label">Quantidade:</label>
+                    <input type="number" class="form-control" id="Quantidade" name="Quantidade"required />
+                </div>
+                <div class="col-md-6">
+                    <label for="Garantia" class="form-label">Garantia:</label>
+                    <select class="form-select" id="Garantia" name="Garantia" required>
+                        <option value="">Selecione uma garantia</option>
+                        @foreach (var garantia in Model.Garantia)
+                        {
+                            <option value="@garantia.Id">@garantia.Nome</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="Categoria" class="form-label">Categoria:</label>
+                    <select class="form-select" id="Categoria" name="Categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        @foreach (var categoria in Model.Categoria)
+                        {
+                            <option value="@categoria.Id">@categoria.Nome</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success mt-4">
+                <i class="bi bi-save2"></i> Salvar Produto
+            </button>
+        </form>
+    </div>
+
+    <!-- Formulário de Campanha -->
+    <div id="formularioCampanha" class="card shadow-sm p-4 mb-4" style="display:none;">
+    
+    <div id="tabelaCampanhas" class="card shadow-sm p-4 mb-4">
+    <h3 class="mb-4">📋 Campanhas Registradas</h3>
+
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Marca</th>
+                    <th>Desconto</th>
+                    <th>Duração</th>
+                    <th>Categoria</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var campanha in Model.Campanha)
+                {
+                    <tr>
+                        <td>@campanha.Id</td>
+                        <td>@campanha.Nome</td>
+                        <td>@campanha.Marca</td>
+                        <td>@campanha.Desconto%</td>
+                        <td>@campanha.Duracao horas</td>
+                        <td>@campanha.Categoria</td>
+                        <td>@(campanha.Ativo == 1 ? "Ativo" : "Inativo")</td>
+                        <td class="text-center">
+                        <form method="post" asp-controller="Adm" asp-action="AtivarCampanha">
+                            <input type="hidden" name="id" value="@campanha.Id" />
+                            <input type="hidden" name="ativo" value="@(campanha.Ativo == 1 ? 0 : 1)" />
+                            <button type="submit" class="btn @(campanha.Ativo == 1 ? "btn-secondary" : "btn-success") btn-sm">
+                                @(campanha.Ativo == 1 ? "Desativar" : "Ativar")
+                            </button>
+                        </form>
+                    </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="mb-4">🎯 Adicionar Campanha</h3>
+
+    <form method="post" asp-controller="Adm" asp-action="AdicionarCampanha">
+        <div class="row g-3">
+
+            <!-- Nome da campanha -->
+            <div class="col-md-6">
+                <label for="Nome" class="form-label">Nome da Campanha:</label>
+                <input type="text" class="form-control" id="Nome" name="Nome" required />
+            </div>
+
+            <!-- Marca -->
+            <div class="col-md-6">
+                <label for="Marca" class="form-label">Marca:</label>
+                <select class="form-select" id="Marca" name="Marca" required>
+                    <option value="">Selecione uma marca</option>
+                    <option value="Nike">Nike</option>
+                    <option value="Adidas">Adidas</option>
+                    <option value="Puma">Puma</option>
+                    <option value="CalvinKlein">Calvin Klein</option>
+                    <option value="Champion">Champion</option>
+                    <option value="RalphLauren">Ralph Lauren</option>
+                </select>
+            </div>
+
+            <!-- Desconto -->
+            <div class="col-md-6">
+                <label for="Desconto" class="form-label">Desconto:</label>
+                <select class="form-select" id="Desconto" name="Desconto" required>
+                    <option value="">Selecione o desconto</option>
+                    <option value="20">20%</option>
+                    <option value="30">30%</option>
+                    <option value="50">50%</option>
+                </select>
+            </div>
+
+            <!-- Duração -->
+            <div class="col-md-6">
+                <label for="Duracao" class="form-label">Duração:</label>
+                <select class="form-select" id="Duracao" name="Duracao" required>
+                    <option value="6">6 horas</option>
+                    <option value="12">12 horas</option>
+                    <option value="24">24 horas</option>
+                    <option value="48">48 horas</option>
+                    <option value="72">72 horas</option>
+                </select>
+            </div>
+            
+            <div class="col-md-6">
+                <label for="Categoria" class="form-label">Categoria:</label>
+                <select class="form-select" id="Categoria" name="Categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    @foreach (var categoria in Model.Categoria)
+                    {
+                        <option value="@categoria.Id">@categoria.Nome</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6">
+                <label for="Ativo" class="form-label">Status:</label>
+                <select class="form-select" id="Ativo" name="Ativo" required>
+                    <option value="1">Ativo</option>
+                    <option value="0">Inativo</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-success mt-4">
+            <i class="bi bi-plus-circle"></i> Salvar Campanha
+        </button>
+    </form>
+    </div>
+
+    <!-- Formulário de Categoria -->
+    <div id="formularioCategoria" class="card shadow-sm p-4 mb-4" style="display:none;">
+    <h3 class="mb-4">📂 Categorias Cadastradas</h3>
+    <!-- Mensagem de destaque -->
+    <div class="alert alert-warning">
+        ⚠️ Não remova categorias sem permissão prévia.
+    </div>
+
+        @if (Model.Categoria != null && Model.Categoria.Count > 0)
+        {
+            <div class="table-responsive mb-4">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var categoria in Model.Categoria)
+                        {
+                            <tr>
+                                <td>@categoria.Id</td>
+                                <td>@categoria.Nome</td>
+                                <td class="text-center">
+
+                                    @if (categoria.Id != 9)
+                                    {
+                                    <div class="d-inline-flex">
+                                        <form method="post" asp-controller="Adm" asp-action="RemoverCategoria" class="me-2" 
+                                        onsubmit="return confirm('Tem certeza que deseja remover?');">
+                                            <input type="hidden" name="id" value="@categoria.Id" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+
+                                        <form method="get" asp-controller="Adm" asp-action="EditarCategoria">
+                                            <input type="hidden" name="id" value="@categoria.Id" />
+                                            <input type="hidden" name="nome" value="@categoria.Nome" />
+                                            <button type="submit" class="btn btn-outline-primary btn-sm">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                    }
+                                    else
+                                    {
+                                    <span class="text-muted">Protegida</span>
+                                    }
+                                    
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">Nenhuma categoria cadastrada.</div>
+        }
+
+        <hr class="my-4" />
+
+        <h4 class="mb-3">➕ Adicionar Categoria</h4>
+        <form method="post" asp-controller="Adm" asp-action="AdicionarCategoria">
+            <div class="row">
+                <div class="">
+                    <label for="Nome" class="form-label">Nome:</label>
+                    <input type="text" class="form-control" id="Nome" name="Nome" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success mt-4">
+                <i class="bi bi-save2"></i> Salvar Categoria
+            </button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function mostrarFormulario(id) {
+            const formularios = ["formularioProduto", "formularioCampanha", "formularioCategoria"];
+            formularios.forEach(f => {
+                const el = document.getElementById(f);
+                el.style.display = (f === id && el.style.display === "none") ? "block" : "none";
+                if (f !== id) el.style.display = "none";
+            });
+        }
+        // Capturar submit do formulário Adicionar Produto
+        document.querySelector('form[asp-action="AdicionarProduto"]').addEventListener('submit', function(e) {
+            e.preventDefault(); // previne o envio para mostrar os dados
+
+            const form = e.target;
+            const dados = {
+                Nome: form.Nome.value,
+                Marca: form.Marca.value,
+                Valor: form.Valor.value,
+                Quantidade: form.Quantidade.value,
+                Garantia: form.Garantia.value,
+                Categoria: form.Categoria.value
+            };
+
+            console.log("Dados inseridos no formulário Adicionar Produto:");
+            console.log(dados);
+
+            // Se quiser enviar depois de mostrar, descomente:
+            // form.submit();
+        });
+    </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const inputPesquisa = document.getElementById("searchProduto");
+        const tabela = document.getElementById("tabelaProdutos");
+        if (!inputPesquisa || !tabela) return; // segurança
+
+        function normalizarTexto(texto) {
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, ""); // remove acentos
+        }
+
+        inputPesquisa.addEventListener("input", function () {
+            const filtro = normalizarTexto(this.value.trim());
+            const linhas = tabela.querySelectorAll("tbody tr");
+
+            linhas.forEach(linha => {
+                const textoLinha = normalizarTexto(linha.textContent);
+                linha.style.display = textoLinha.includes(filtro) ? "" : "none";
+            });
+        });
+    });
+    </script>
+}

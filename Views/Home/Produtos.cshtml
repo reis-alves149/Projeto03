@@ -1,0 +1,187 @@
+@using System.Globalization
+@model List<Produtos01>
+
+@{
+    ViewData["Title"] = "Produtos";
+}
+
+<style>
+    .produto-linha {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .produto-img {
+        width: 140px;
+        height: 140px;
+        background: linear-gradient(135deg, #f3f4f7, #ffffff);
+        border: 2px solid #d0d0d0;
+        border-radius: 14px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        font-family: "Brush Script MT", cursive;
+        font-weight: 600;
+        font-size: 2.35rem;
+
+        padding: 15px;
+
+        color: #2a2a2a;
+        line-height: 1.2;
+        text-shadow: 1px 1px 2px #ffffff;
+    }
+
+    .produto-info {
+        text-align: left;
+    }
+
+    .produto-nome {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .produto-preco {
+        font-size: 1.4rem;
+        color: #1a8f3a;
+        font-weight: bold;
+    }
+
+    .detalhes-mini {
+        font-size: 0.85rem;
+        color: #444;
+    }
+
+    /* Estilo da barra de pesquisa */
+    .search-box {
+        max-width: 450px;
+        margin: 15px auto;
+        transition: 0.3s ease;
+    }
+
+    .search-box input {
+        border-radius: 50px !important;
+        padding-left: 45px !important;
+        height: 46px;
+        font-size: 1.05rem;
+        border: none;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        transform: scale(1.02);
+        outline: none;
+    }
+
+    .search-icon {
+        position: absolute;
+        z-index: 10;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #333;
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white">
+
+            <!-- 🔍 Barra de Pesquisa Estilizada -->
+            <div class="position-relative search-box">
+                <i class="bi bi-search search-icon"></i>
+                <input type="text" id="searchProdutos" class="form-control"
+                       placeholder="Pesquisar por nome, marca ou categoria...">
+            </div>
+
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && Model.Count > 0)
+            {
+                <table class="table table-hover align-middle" id="tabelaProdutos">
+                    <tbody>
+                        @foreach (var produto in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-controller="Home" asp-action="ViewProduto" asp-route-id="@produto.Id" style="text-decoration:none; color:inherit;">
+                                        <div class="produto-linha">
+
+                                            <!-- BLOCO MODIFICADO: NOME NO LUGAR DA IMAGEM -->
+                                            <div class="produto-img">
+                                                @produto.Nome
+                                            </div>
+
+                                            <!-- BLOCO DAS INFORMAÇÕES -->
+                                            <div class="produto-info">
+                                                <div class="produto-nome">@produto.Nome</div>
+                                                <div class="produto-preco">
+                                                    € @produto.Valor.ToString("N2", CultureInfo.GetCultureInfo("pt-BR"))
+                                                </div>
+
+                                                <div class="detalhes-mini mt-2">
+                                                    <strong>Garantia:</strong> @produto.Garantia <br />
+                                                    <strong>Marca:</strong> @produto.Marca <br />
+                                                    <strong>Categoria:</strong> @produto.Categoria <br />
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-warning text-center">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Nenhum produto cadastrado.
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@section Scripts
+{
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const inputPesquisa = document.getElementById("searchProdutos");
+    const tabela = document.getElementById("tabelaProdutos");
+
+    if (!inputPesquisa || !tabela) return;
+
+    function normalizarTexto(texto) {
+        return texto
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    inputPesquisa.addEventListener("input", function () {
+
+        const filtro = normalizarTexto(this.value.trim());
+        const linhas = tabela.querySelectorAll("tbody tr");
+
+        linhas.forEach(linha => {
+            const textoLinha = normalizarTexto(linha.textContent);
+            linha.style.display = textoLinha.includes(filtro) ? "" : "none";
+        });
+
+    });
+
+});
+</script>
+}

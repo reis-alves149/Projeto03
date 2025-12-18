@@ -1,0 +1,142 @@
+@using System.Globalization
+@model Produtos01
+
+@{
+    ViewData["Title"] = "Tênis Esportivo Fictício";
+}
+
+<style>
+    #produtoCarrossel .carousel-control-prev-icon,
+    #produtoCarrossel .carousel-control-next-icon {
+        filter: brightness(0); /* deixa preto */
+    }
+    
+    .produto-detalhe-container {
+        display: flex;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .produto-carrossel {
+        flex: 1;
+        max-width: 500px;
+    }
+
+    .produto-info-box {
+        flex: 1;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .produto-info-box h2 {
+        margin-bottom: 20px;
+    }
+
+    .produto-preco {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #1a8f3a;
+        margin-bottom: 20px;
+    }
+
+    .produto-preco span {
+        margin-right: 10px;
+    }
+
+    .produto-detalhes p {
+        margin-bottom: 10px;
+        font-size: 1rem;
+    }
+
+    .produto-buttons {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+    }
+
+    .produto-buttons .btn {
+        flex: 1;
+    }
+</style>
+
+<div class="container">
+    <div class="produto-detalhe-container">
+
+        <!-- CARROSSEL -->
+        <div class="produto-carrossel">
+            <div id="produtoCarrossel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <!-- PRIMEIRO ITEM: NOME DO PRODUTO -->
+                    <div class="carousel-item active">
+                        <div class="d-flex align-items-center justify-content-center" style="height:300px; background:#f2f2f2; border-radius:12px;">
+                            <h3 style="font-size:2rem; font-weight:bold;">@Model.Nome</h3>
+                        </div>
+                    </div>
+
+                    <!-- SEGUNDO ITEM: CATEGORIA -->
+                    <div class="carousel-item">
+                        <div class="d-flex align-items-center justify-content-center" style="height:300px; background:#e0e0e0; border-radius:12px;">
+                            <h4 style="font-size:1.8rem;">@Model.Categoria</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#produtoCarrossel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#produtoCarrossel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BOX DE INFORMAÇÕES -->
+        <div class="produto-info-box">
+            <h2>@Model.Nome</h2>
+
+            @if(Model.Ativo == 1)
+            {
+                <!-- Preço com desconto -->
+                <div class="produto-preco">
+                    <span style="text-decoration: line-through; color: #888;">
+                        @(Model.Valor
+                        .ToString("N2", CultureInfo.GetCultureInfo("pt-BR")))
+                    </span>
+                    <span style="color: #1a8f3a; font-weight: bold;">
+                        @((Model.Valor - (Model.Valor * (Model.Desconto/100.0)))
+                        .ToString("N2", CultureInfo.GetCultureInfo("pt-BR")))
+                    </span>
+                </div>
+            }
+            else
+            {
+                <div class="produto-preco">
+                    <span style="color: #1a8f3a; font-weight: bold;">
+                        @(Model.Valor
+                        .ToString("N2", CultureInfo.GetCultureInfo("pt-BR")))
+                    </span>
+                </div>
+            }
+            
+            <div class="produto-detalhes">
+                <p><strong>Quantidade:</strong> @Model.Quantidade</p>
+                <p><strong>Marca:</strong> @Model.Marca</p>
+                <p><strong>Categoria:</strong> @Model.Categoria</p>
+                <p><strong>Garantia:</strong> @Model.Garantia</p>
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="produto-buttons">
+                <form asp-controller="Home" asp-action="RealizarCompra">
+                    <input type="hidden" name="id" value="@Model.Id">
+                    <input type="hidden" name="quantidade" value="@Model.Quantidade">
+                    <button type="submit" class="btn btn-success">Realizar Compra</button>
+                    <button class="btn btn-secondary" onclick="history.back()">Voltar</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

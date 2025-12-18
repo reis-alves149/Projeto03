@@ -1,0 +1,144 @@
+﻿@model List<Produtos01>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    .card-top {
+        background: linear-gradient(135deg, #6c63ff, #3f3d9e);
+        color: white;
+        padding: 70px 40px; /* aumento do tamanho */
+        border-radius: 20px;
+        min-height: 240px; /* altura maior */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        transition: transform .3s ease;
+    }
+
+    .card-top:hover {
+        transform: translateY(-8px);
+    }
+
+    .carousel-area {
+        padding: 40px;
+        background: #f3f3f3;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+    }
+
+    .carousel-card {
+        background: #fff;
+        padding: 35px;
+        border-radius: 18px;
+        min-height: 180px; /* deixa os cards maiores */
+        box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        transition: transform .3s ease, box-shadow .3s ease;
+        font-size: 1.4rem;
+        font-weight: 600;
+    }
+
+    .carousel-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.16);
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        filter: invert(1);
+        width: 50px;
+        height: 50px;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 6%;
+    }
+
+    .produto-nome {
+        font-family: "Brush Script MT", cursive;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .produto-preco {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #000000;
+    }
+</style>
+
+<div class="container-fluid mt-4 px-5">
+
+    <!-- ---------- BLOCOS SUPERIORES ---------- -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-4">
+            <a asp-controller="Home" asp-action="Campanha">
+                <div class="card-top text-center">
+                    <h1 class="fw-bold">Ofertas especiais e descontos imperdíveis!</h1>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <a asp-controller="Home" asp-action="Produtos">
+                <div class="card-top text-center">
+                    <h1 class="fw-bold">Os melhores produtos do mercado!</h1>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ---------- CARROSSEL ---------- -->
+    <div class="row">
+        <div class="col-12">
+            <div class="carousel-area">
+
+                <div id="carrossel3" class="carousel slide" data-bs-ride="false">
+
+                    <!-- Botões -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carrossel3" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+
+                    <button class="carousel-control-next" type="button" data-bs-target="#carrossel3" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+
+                    <div class="carousel-inner">
+                        @for (int i = 0; i < Model.Count; i += 3)
+                        {
+                            var activeClass = i == 0 ? "active" : "";
+                        
+                            <div class="carousel-item @activeClass">
+                                <div class="row text-center g-4">
+
+                                    @for (int j = i; j < i + 3 && j < Model.Count; j++)
+                                    {
+                                        var produto = Model[j];
+                                        <div class="col-md-4">
+                                            <a asp-controller="Home" asp-action="ViewProduto" asp-route-id="@produto.Id" style="text-decoration:none; color:inherit;">
+                                            <div class="carousel-card">
+                                                <input type="hidden" value="@produto.Id" />
+                                                <h5 class="produto-nome">@produto.Nome</h5>
+                                                <p class="produto-preco">
+                                                    € @(produto.Valor
+                                                    .ToString("N2", CultureInfo.GetCultureInfo("pt-BR")))
+                                                </p>
+                                            </div>
+                                            </a>
+                                        </div>
+                                    }
+
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

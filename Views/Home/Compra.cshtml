@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Compra Concluída";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+
+    <div class="card shadow-lg border-0 text-center" style="max-width: 500px;">
+        <div class="card-header bg-success text-white">
+            <h2 class="mb-0">
+                <i class="bi bi-check-circle-fill"></i>
+                Compra Concluída
+            </h2>
+        </div>
+
+        <div class="card-body p-4">
+            <h4 class="text-success mb-3">
+                🎉 Parabéns!
+            </h4>
+
+            <p class="fs-5">
+                A sua compra foi realizada com sucesso.
+            </p>
+
+            <p class="text-muted">
+                Você será redirecionado para a página inicial em
+                <strong>5 segundos</strong>.
+            </p>
+
+            <div class="spinner-border text-success mt-3" role="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    setTimeout(function () {
+        window.location.href = '@Url.Action("Index", "Home")';
+    }, 5000);
+</script>

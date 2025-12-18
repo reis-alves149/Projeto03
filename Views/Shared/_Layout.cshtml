@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Trendy Wear</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Projeto03.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+</head>
+<body>
+<style>
+    .navbar-modern {
+        background: linear-gradient(90deg, #64c7ff, #58b4ff);
+        padding-top: 12px;
+        padding-bottom: 12px;
+        border-radius: 0 0 14px 14px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+
+    .navbar-modern .nav-link {
+        font-weight: 500;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+        transition: 0.2s;
+    }
+
+    .navbar-modern .nav-link:hover {
+        color: #0a0a0a !important;
+        background: rgba(255,255,255,0.45);
+        border-radius: 6px;
+    }
+
+    .navbar-brand-modern {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .nav-icon-btn {
+        font-size: 1.25rem;
+        padding: 6px 12px;
+        background: rgba(255,255,255,0.4);
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+
+    .nav-icon-btn:hover {
+        background: white;
+    }
+</style>
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light navbar-modern mb-3">
+            <div class="container-fluid">
+
+                <!-- LOGO -->
+                <a class="navbar-brand text-dark navbar-brand-modern" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-lightning-charge-fill"></i> Trendy Wear
+                </a>
+
+                <!-- Botão Mobile -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- MENU -->
+                <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+
+                    <!-- ITENS ESQUERDA -->
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Produtos">Produtos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Campanha">Campanhas</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Info">Info</a>
+                        </li>
+
+                        @if (Context.Session.GetInt32("xpto") == 1)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Adm" asp-action="Admin">Administrar</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- ITENS DIREITA -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item me-3">
+                            <a class="nav-link text-dark nav-icon-btn" asp-controller="Home" asp-action="Usuarios">
+                                <i class="bi bi-people-fill"></i>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark nav-icon-btn" asp-controller="Login" asp-action="Logout">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+        </nav>
+
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

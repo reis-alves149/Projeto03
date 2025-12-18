@@ -1,0 +1,88 @@
+@{
+    Layout = "~/Views/Shared/_LayoutNoNav.cshtml";
+    ViewData["Title"] = "Criar Conta";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        height: 100vh;
+    }
+
+    .register-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 18px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px;
+    }
+
+    h4 {
+        font-weight: 700;
+        color: #333;
+    }
+
+    .btn-custom {
+        border-radius: 12px;
+        padding: 10px;
+        font-size: 1.1rem;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="col-md-5">
+        <div class="register-card">
+
+            <h4 class="text-center mb-4">Criar Nova Conta</h4>
+
+            <form method="post" asp-controller="Login" asp-action="NewAccount">
+
+                <div class="mb-3">
+                    <label for="user" class="form-label fw-semibold">Usuário</label>
+                    <input type="text" class="form-control" id="user" name="user"
+                           placeholder="Digite seu nome de usuário" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="pass" class="form-label fw-semibold">Senha</label>
+                    <input type="password" class="form-control" id="pass" name="pass"
+                           placeholder="Digite uma senha" required />
+                </div>
+
+                <div class="mb-4">
+                    <label for="confirmPass" class="form-label fw-semibold">Confirmar Senha</label>
+                    <input type="password" class="form-control" id="confirmPass" name="confirmPass"
+                           placeholder="Repita a senha" required />
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success btn-custom">Criar Conta</button>
+
+                    <a asp-controller="Login" asp-action="Index"
+                       class="btn btn-outline-secondary btn-custom">
+                        Voltar para o Login
+                    </a>
+                </div>
+            </form>
+
+            @if (ViewBag.Erro != null)
+            {
+                <div class="alert alert-danger text-center mt-3" role="alert">
+                    @ViewBag.Erro
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

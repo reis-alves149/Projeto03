@@ -1,0 +1,214 @@
+@model List<Produtos01>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Campanha";
+}
+
+<style>
+    /* Estilo para os blocos do carrossel */
+    .carousel-card {
+        background: #fff;
+        padding: 0;
+        border-radius: 12px;
+        min-height: 150px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .carousel-img {
+        width: 35%;
+        height: 35%;
+        object-fit: contain; /* Ajusta e preenche sem distorcer */
+        border-radius: 12px;
+    }
+    /* Blocos da lista de produtos */
+    .produto-linha {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .produto-img {
+        width: 140px;
+        height: 140px;
+        background: linear-gradient(135deg, #f3f4f7, #ffffff);
+        border: 2px solid #d0d0d0;
+        border-radius: 14px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        font-family: "Brush Script MT", cursive;
+        font-weight: 600;
+        font-size: 2.35rem;
+
+        padding: 15px;
+
+        color: #2a2a2a;
+        line-height: 1.2;
+        text-shadow: 1px 1px 2px #ffffff;
+    }
+
+    .produto-info {
+        text-align: left;
+    }
+
+    .produto-preco {
+        font-size: 1.4rem;
+        color: #1a8f3a;
+        font-weight: bold;
+    }
+
+    .produto-desc {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .detalhes-mini {
+        font-size: 0.85rem;
+        color: #444;
+    }
+    
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        filter: invert(1);
+        width: 50px;
+        height: 50px;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 6%;
+    }
+
+    
+</style>
+
+
+<div class="container mt-4">
+    <h1> </h1>
+    <!-- CARROSSEL -->
+
+    <div id="carrossel6" class="carousel slide mb-5" data-bs-ride="false">
+
+        <!-- Setas -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carrossel6" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carrossel6" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+        <div class="carousel-inner">
+
+            <!-- GRUPO 1: Itens 1, 2 e 3 -->
+            <div class="carousel-item active">
+                <div class="row text-center g-4">
+                    <div class="col-md-4">
+                        <div class="carousel-card">
+                            <a asp-controller="Home" asp-action="Marcas" asp-route-marca="Adidas">
+                                <img src="~/images/adidas-logo.png" class="carousel-img" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="carousel-card">
+                            <a asp-controller="Home" asp-action="Marcas" asp-route-marca="Nike">
+                                <img src="~/images/nike-logo.png" class="carousel-img" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="carousel-card">
+                            <a asp-controller="Home" asp-action="Marcas" asp-route-marca="Puma">
+                                <img src="~/images/puma-logo.png" class="carousel-img" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRUPO 2: Itens 4, 5 e 6 -->
+            <div class="carousel-item">
+                <div class="row text-center g-4">
+                    <div class="col-md-4">
+                        <div class="carousel-card">
+                            <a asp-controller="Home" asp-action="Marcas" asp-route-marca="CalvinKlein">
+                                <img src="~/images/calvinklein-logo.png" class="carousel-img" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="carousel-card">
+                            <a asp-controller="Home" asp-action="Marcas" asp-route-marca="Champion">
+                                <img src="~/images/champion-logo.png" class="carousel-img" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="carousel-card">
+                            <a asp-controller="Home" asp-action="Marcas" asp-route-marca="RalphLauren">
+                                <img src="~/images/ralphlauren-logo.png" class="carousel-img" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <h3 class="mt-5 mb-3 fw-bold"></h3>
+
+    <table class="table table-hover align-middle" id="tabelaProdutos">
+        <tbody>
+            @foreach (var produto in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Home" asp-action="ViewProduto" asp-route-id="@produto.Id" style="text-decoration:none; color:inherit;">
+                            <div class="produto-linha">
+
+                                <!-- BLOCO IMAGEM / NOME -->
+                                <div class="produto-img">
+                                    @produto.Nome
+                                </div>
+
+                                <!-- BLOCO DAS INFORMAÇÕES -->
+                                <div class="produto-info">
+                                    <div class="produto-nome">@produto.Nome</div>
+                                    <div class="produto-preco">
+                                        <span style="text-decoration: line-through; color: #888;">
+                                            € @produto.Valor.ToString("N2", CultureInfo.GetCultureInfo("pt-BR"))
+                                        </span>
+                                        &nbsp;
+                                        <span style="color: #1a8f3a; font-weight: bold;">
+                                            € @( (produto.Valor - (produto.Valor * (produto.Desconto / 100.0))).ToString("N2", CultureInfo.GetCultureInfo("pt-BR")) )
+                                        </span>
+                                    </div>
+
+                                    <div class="detalhes-mini mt-2">
+                                        <strong>Garantia:</strong> @produto.Garantia <br />
+                                        <strong>Marca:</strong> @produto.Marca <br />
+                                        <strong>Categoria:</strong> @produto.Categoria <br />
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+
+</div>

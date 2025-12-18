@@ -1,0 +1,76 @@
+@model EditarView
+
+@{
+    ViewData["Title"] = "Editar Produto";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">✏️ Editar Produto</h2>
+
+    <form asp-action="EditarProduto" method="post" class="card p-4 shadow-sm">
+        <input asp-for="Produto.Id" type="hidden" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Produto.Nome" class="form-label"></label>
+                <input asp-for="Produto.Nome" class="form-control" required/>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Produto.Marca" class="form-label">Marca:</label>
+                <select asp-for="Produto.Marca" class="form-select" required>
+                    <option value="">Selecione uma marca</option>
+                    @{
+                        var marcas = new List<string> { "Nike", "Adidas", "Puma", "CalvinKlein", "Champion", "RalphLauren" };
+                    }
+                    @foreach (var marca in marcas)
+                    {
+                        if (Model.Produto.Marca == marca)
+                        {
+                            <option value="@marca" selected>@marca</option>
+                        }
+                        else
+                        {
+                            <option value="@marca">@marca</option>
+                        }
+                    }
+                </select>
+            </div>
+            
+            <div class="col-md-6">
+                <label asp-for="Produto.Valor" class="form-label"></label>
+                <input asp-for="Produto.Valor" class="form-control" required/>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Produto.Quantidade" class="form-label"></label>
+                <input asp-for="Produto.Quantidade" class="form-control" required/>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Produto.Id_garantia" class="form-label"></label>
+                <select asp-for="Produto.Id_garantia"
+                        asp-items="@(new SelectList(Model.Garantia, "Id", "Nome", Model.Produto.Id_garantia))"
+                        class="form-select" required>
+                        <option value="" disabled selected>Selecione...</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Produto.Id_categoria" class="form-label"></label>
+                <select asp-for="Produto.Id_categoria"
+                        asp-items="@(new SelectList(Model.Categoria, "Id", "Nome", Model.Produto.Id_categoria))"
+                        class="form-select" required>
+                        <option value="" disabled selected>Selecione...</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-success me-2">💾 Salvar Alterações</button>
+            <a asp-action="Admin" class="btn btn-secondary">Voltar</a>
+        </div>
+    </form>
+
+
+</div>
